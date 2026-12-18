@@ -1,12 +1,29 @@
 import type * as crypto from 'node:crypto'
 
-export type Options = {
+export type ResolvedOptions = {
   algo: string
   algoOptions: crypto.HashOptions | undefined
   encoding: Encoding
   files: MatchOptions
   folders: MatchOptions
   symbolicLinks: SymbolicLinkOptions
+}
+
+export type Options = Partial<Omit<ResolvedOptions, 'files' | 'folders' | 'symbolicLinks'>> & {
+  files?: Partial<MatchOptions>
+  folders?: Partial<MatchOptions>
+  symbolicLinks?: Partial<SymbolicLinkOptions>
+}
+
+export type HashCallback = (err?: Error, hash?: HashedElement) => void
+
+export interface HashElement {
+  (name: string, callback: HashCallback): Promise<void>
+  (name: string, options: Options | undefined, callback: HashCallback): Promise<void>
+  (name: string, dir: string, callback: HashCallback): Promise<void>
+  (name: string, dir: string, options: Options | undefined, callback: HashCallback): Promise<void>
+  (name: string, options?: Options): Promise<HashedElement>
+  (name: string, dir: string, options?: Options): Promise<HashedElement>
 }
 
 export type Encoding = crypto.BinaryToTextEncoding

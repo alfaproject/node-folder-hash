@@ -4,16 +4,22 @@
   "description": "Create a hash checksum over a folder and its content - its children and their content",
   "type": "module",
   "exports": {
-    ".": "./index.mjs",
+    ".": {
+      "types": "./index.d.mts",
+      "default": "./index.mjs"
+    },
     "./cli": "./cli.mjs"
   },
   "main": "index.mjs",
+  "types": "index.d.mts",
   "bin": {
     "folder-hash": "bin/folder-hash"
   },
   "scripts": {
     "build": "tsc",
+    "prepack": "npm run build",
     "test": "node --test",
+    "test:types": "tsc -p test-types",
     "cover": "node --test --experimental-test-coverage",
     "format": "prettier --write *.mjs examples/ test/"
   },
@@ -23,8 +29,9 @@
   },
   "license": "MIT",
   "files": [
-    "cli.js",
-    "index.js",
+    "cli.mjs",
+    "index.mjs",
+    "index.d.mts",
     "bin",
     "**/*.d.ts",
     "**/*.d.ts.map"

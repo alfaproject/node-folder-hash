@@ -4,12 +4,16 @@ import * as path from 'node:path';
 import debug from 'debug';
 
 /**
- * @import {Encoding, HashedElement, Options, RuleFn, RuleOption} from './types/public';
- * @import {InnerOptions, MatchRules, ParsedArgs} from './types/internal';
+ * @import {Encoding, HashElement, ResolvedOptions, RuleFn, RuleOption} from './types/public.js';
+ * @import {InnerOptions, MatchRules, ParsedArgs} from './types/internal.js';
  */
 
+/** @typedef {import('./types/public.js').Options} Options */
+/** @typedef {import('./types/public.js').HashedElement} HashedElement */
+/** @typedef {import('./types/public.js').HashCallback} HashCallback */
+
 /**
- * @type {Options}
+ * @type {ResolvedOptions}
  */
 const defaultOptions = {
   algo: 'sha1', // see crypto.getHashes() for options
@@ -55,6 +59,7 @@ const log = {
 
 /**
  * @param {typeof import("node:fs")} fs
+ * @returns {HashElement}
  */
 export function prep(fs) {
   /**
@@ -68,9 +73,9 @@ export function prep(fs) {
 
   /**
    * @param {string} name
-   * @param {string} dir
-   * @param {Options} options
-   * @param {(err?: Error, ok?: unknown) => void} callback
+   * @param {string | Options | HashCallback} [dir]
+   * @param {Options | HashCallback} [options]
+   * @param {HashCallback} [callback]
    * @returns {Promise<void | HashedElement>}
    */
   function hashElement(name, dir, options, callback) {
@@ -364,11 +369,11 @@ export function prep(fs) {
     return false;
   }
 
-  return hashElement;
+  return /** @type {HashElement} */ (hashElement);
 }
 
 /**
- * @param {IArguments | Array<string|Options>} args
+ * @param {IArguments | Array<string|Options|HashCallback|undefined>} args
  * @returns {Promise<ParsedArgs>}
  */
 export function parseParameters(args) {
@@ -386,7 +391,7 @@ export function parseParameters(args) {
     options = args[1];
   }
 
-  /** @type {Options} */
+  /** @type {ResolvedOptions} */
   let combined;
 
   if (options && typeof options === 'object') {

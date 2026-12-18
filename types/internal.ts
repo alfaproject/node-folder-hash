@@ -1,4 +1,4 @@
-import type { Options, RuleFn } from './public.ts'
+import type { ResolvedOptions, RuleFn } from './public.js'
 
 export type ParsedArgs = {
   basename: string
@@ -6,7 +6,7 @@ export type ParsedArgs = {
   options: InnerOptions
 }
 
-export type InnerOptions = Omit<Options, 'files' | 'folders'> & {
+export type InnerOptions = Omit<ResolvedOptions, 'files' | 'folders'> & {
   files: MatchRules
   folders: MatchRules
   skipMatching?: boolean

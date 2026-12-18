@@ -1,6 +1,7 @@
 # Changelog
 
 ## 6.0.0 (unreleased)
+- Fix #321: Type optional hashElement parameters, partial options and callback results, and export public types
 - Breaking change: Convert to ESM
 - Breaking change: Drop support for node < 20.17.0 #235
 - Breaking change: Match glob patterns with `path.matchesGlob` and remove the `minimatch` dependency
